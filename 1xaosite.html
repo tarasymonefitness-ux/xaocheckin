@@ -1,0 +1,1733 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Xi Alpha Omega Check-In&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- QR scanning library --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://unpkg.com/html5-qrcode" defer&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color-scheme: light dark;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--bg: #0f172a;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--card: #111827;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--accent: #f97316;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--accent-soft: rgba(249, 115, 22, 0.15);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--border: #1f2937;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--text-main: #f9fafb;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--text-muted: #9ca3af;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--danger: #f97373;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--success: #4ade80;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>* {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-sizing: border-box;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: radial-gradient(circle at top, #1f2937 0, #020617 55%);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-main);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: stretch;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>main {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 1100px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: minmax(0, 360px) minmax(0, 1fr);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: flex-start;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 900px) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>main {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>grid-template-columns: minmax(0, 1fr);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(145deg, rgba(15,23,42,0.95), rgba(15,23,42,0.9));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 1.25rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 1.25rem 1.5rem 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 18px 45px rgba(0,0,0,0.45);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>backdrop-filter: blur(12px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1 {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 0 0.35rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.04em;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.subtitle {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 1.1rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.badge-row {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 0.4rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 0.85rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.pill {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.7rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.08em;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.25rem 0.6rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(148,163,184,0.6);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.pill--accent {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color: rgba(249,115,22,0.7);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--accent-soft);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #fed7aa;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#scanner-container {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px dashed rgba(148,163,184,0.5);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: radial-gradient(circle at top, rgba(15,23,42,0.7), rgba(15,23,42,0.95));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#scanner {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: 260px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.controls {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.left-controls {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.55rem 1.1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 0.45rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, color 0.15s ease, opacity 0.15s ease;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>white-space: nowrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button span.icon {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.1rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#startButton {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #0b1120;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 10px 30px rgba(248, 113, 22, 0.45);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#startButton:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translateY(-1px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 12px 32px rgba(248, 113, 22, 0.6);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#stopButton {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(15,23,42, 0.9);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(148,163,184,0.5);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#stopButton:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(15,23,42, 0.7);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-main);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#manualInputToggle {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px dashed rgba(148,163,184,0.6);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#manualInputToggle:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-style: solid;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-main);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.status-indicator {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.status-indicator span.dot {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-right: 0.4rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #4b5563;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.status-indicator--live span.dot {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--success);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.18);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.status-indicator--idle span.dot {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #4b5563;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#manualInputArea {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 0.45rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#manualInputArea.show {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#manualCode {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex: 1 1 120px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-width: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(148,163,184,0.8);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(15,23,42,0.9);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.45rem 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-main);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#manualCode::placeholder {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#manualSubmit {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(15,23,42, 0.95);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-main);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(148,163,184,0.8);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#manualSubmit:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(15,23,42, 0.8);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#current-card h2,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#attendance-card h2 {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.06em;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 0 0.4rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#currentName {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 0.25rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#currentId {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#currentMessage {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.88rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.5rem 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#currentMessage.new {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(34,197,94,0.12);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #bbf7d0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#currentMessage.duplicate {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(234,179,8,0.15);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #fef9c3;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#currentMessage.unknown {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(248,113,113,0.22);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #fecaca;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#currentTimestamp {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.78rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.metric-row {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.metric {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex: 1 1 120px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px dashed rgba(148,163,184,0.55);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.45rem 0.7rem 0.55rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.metric span.label {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.08em;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.7rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 0.25rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.metric span.value {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#attendance-card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#attendance-toolbar {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 0.6rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#searchBox {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex: 1 1 160px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-width: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(148,163,184,0.75);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(15,23,42,0.95);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.4rem 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-main);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.85rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#searchBox::placeholder {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#downloadCsv {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(15,23,42, 0.9);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-main);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(148,163,184,0.8);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#downloadCsv:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(15,23,42, 0.7);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#attendanceTableWrapper {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-height: 420px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow: auto;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(31,41,55,0.9);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: radial-gradient(circle at top, rgba(15,23,42,0.94), rgba(15,23,42,1));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>table {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-collapse: collapse;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>thead {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: sticky;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(15,23,42,0.98);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>backdrop-filter: blur(12px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>th, td {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.4rem 0.7rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: left;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid rgba(31,41,55,0.9);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>white-space: nowrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>th {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.08em;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.7rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tbody tr:nth-child(even) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(15,23,42,0.95);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tbody tr:nth-child(odd) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(15,23,42,0.98);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tbody tr.highlight {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(34,197,94,0.16);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.empty-state {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.7rem 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;main&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="card" id="scanner-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;Xi Alpha Omega Check-In&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="subtitle"&gt;Scan a member's QR code to validate and mark their attendance.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="badge-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="pill pill--accent"&gt;Live Event&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="pill"&gt;Camera-based QR scanning&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="pill"&gt;Member validation&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="scanner-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="scanner"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="left-controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="startButton"&gt;&lt;span class="icon"&gt;📷&lt;/span&gt;&lt;span&gt;Start Scanner&lt;/span&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="stopButton" disabled&gt;&lt;span class="icon"&gt;⏹&lt;/span&gt;&lt;span&gt;Stop&lt;/span&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="manualInputToggle" type="button"&gt;&lt;span class="icon"&gt;⌨️&lt;/span&gt;&lt;span&gt;Manual Code&lt;/span&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="scanStatus" class="status-indicator status-indicator--idle"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="dot"&gt;&lt;/span&gt;&lt;span class="label"&gt;Scanner idle&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="manualInputArea"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="manualCode" type="text" placeholder="Type or paste a QR code value…" autocomplete="off" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button id="manualSubmit" type="button"&gt;&lt;span class="icon"&gt;✅&lt;/span&gt;&lt;span&gt;Check In&lt;/span&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;section class="card" id="current-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Last Scan&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="currentName"&gt;Waiting for first scan…&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="currentId"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="currentMessage" class=""&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="currentTimestamp"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="metric-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="metric"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="label"&gt;Total Checked In&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="value" id="metricTotal"&gt;0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="metric"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="label"&gt;Unique Members&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="value" id="metricUnique"&gt;0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="metric"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="label"&gt;Duplicates&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="value" id="metricDuplicates"&gt;0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;section class="card" id="attendance-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="attendance-toolbar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2&gt;Attendance Log&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="searchBox" type="text" placeholder="Search by name or ID…" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="downloadCsv" type="button"&gt;&lt;span class="icon"&gt;⬇️&lt;/span&gt;&lt;span&gt;Download CSV&lt;/span&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="attendanceTableWrapper"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;table id="attendanceTable"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;th&gt;#&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;th&gt;Member ID&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;th&gt;Name&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;th&gt;First Scan&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;th&gt;Scans&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;tbody id="attendanceBody"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;tr class="empty-state-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;td colspan="5" class="empty-state"&gt;No one has checked in yet.&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- Member database generated from your CSV ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const MEMBERS = {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"20205006": "Milan Washington",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"20223339": "Kiarra Washington",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023003": "Tarnisha (Tay) Adams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023005": "Deidra Allen",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023006": "Jacquelyn Allen",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023007": "Monique Allen",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023008": "Pauline Allen",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023009": "Willie Anderson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023010": "Edastelle Andress",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023011": "Kimberly Ardison",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023012": "Glorita (Comacho) Armstrong",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023013": "LaTonya Austin",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023014": "Beverly Ayers",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023015": "LaDonia Bailey",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023016": "Karen Baker Sonier",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023017": "Pamela Baker Holmes",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023018": "Carlin Barnes",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023019": "Taffnee Barringer",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023020": "Michelle Baxter",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023021": "Lealleta Bell-Swain",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023022": "Constance Bethea",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023023": "Deirdre Blackwell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023025": "Karen Booker",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023026": "Laurel Boswell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023027": "Tiara Bowie",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023028": "Veda Brantley",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023029": "Sharquita Brown",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023030": "Patricia Brown",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023031": "Debra Brown",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023032": "Angelina Brown",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023033": "Rolastine Brown",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023034": "Jacquelyn Brown-Wallace",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023035": "Sharon Bradford",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023036": "Constance Bridges",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023037": "Sheara Brock",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023038": "Beverly Brooks",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023039": "Ardana Broussard",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023040": "Sheri Brown",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023041": "Paula Brown-Glover",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023042": "Morgan Brown-McCullough",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023043": "Vicki Brown-Robinson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023044": "Verna Brumfield",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023045": "Regina Bryant",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023046": "Cynthia Bryant",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023047": "Avan Butler",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023048": "Kimberly Cadogan",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023049": "Annette Campbell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023050": "Erica Campbell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023051": "Zandria Campbell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023052": "Nina Carmouche",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023053": "Yvette Carter",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023054": "Kesha Cassel",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023055": "Danielle Cato",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023056": "Jennifer Chadwick",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023057": "Doris Chambers",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023058": "Lekayra Chapman",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023059": "Sheryl Colbert",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023060": "Shanon Coleman",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023061": "Veronica Coleman",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023062": "Veronica Collins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023063": "Norma Collins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023064": "Monique Compton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023065": "Agatha Cooper",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023066": "Christina Corkins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023067": "Michelle Cowan",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023068": "Wenadesey Cox",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023069": "Fawn Cox",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023070": "Lisa Craig",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023071": "Juvette Crossley",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023072": "Claudine Crandall",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023073": "Teta Creighton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023074": "Latoi Crook",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023075": "Angela Crosby",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023076": "Vanessa Cummings",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023077": "Allison Dabney",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023078": "Zoraida De La Garza",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023079": "Jaqueline DeBose",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023080": "Kimberly DeLoney",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023081": "Pamela Dennis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023082": "Latonya Dent",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023083": "Paula Dews",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023084": "Hazel Dickerson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023085": "Tamara Dixon",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023086": "Danita Donoghue",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023087": "Erica Dotson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023088": "China Douglas",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023089": "Catherine Douglass",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023090": "Anita Drain",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023091": "Roxanne Dunn",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023092": "Amber Earvin",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023093": "Lorrie Edmonson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023094": "Valerie Edwards",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023095": "Sharon Edwards",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023096": "Sonja Edwards",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023097": "LaVerne Enriquez",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023098": "Sandra Epps",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023099": "Janet Eubanks",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023100": "Gaye Fagan",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023101": "Sharon Felicia",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023102": "Donna Finley",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023103": "Pamela Fisher",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023104": "Kimberly Fleming",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023105": "Kenya Ford",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023106": "Angela Fountain",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023107": "Celeste Franklin",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023108": "Shriquia Franklin",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023109": "Brittnay Freeman",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023110": "Patricia Gaddy",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023111": "Cynthia Gay",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023112": "Janice Gayle",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023113": "Kara Gipson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023114": "Veronica Glass",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023115": "Jacquelyn Glenn",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023116": "Angela Glenn",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023117": "Lisa Glenney",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023118": "Latoya Glover",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023119": "Shanise Gordon",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023120": "Helen Green",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023121": "Angela Greene",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023122": "Joi Greggs",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023123": "Varron Guillaume",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023124": "Teneasha Gumbs",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023125": "Charlene Haggerty",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023126": "Glynda Hall",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023127": "Payne Hall",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023128": "Lisa Hall",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023129": "Isabella Hargrove",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023130": "Arla Harvey",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023131": "Delitta Hattenburg",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023132": "Deborah Hawkins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023133": "Karen Hay",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023134": "Sheila Hearne",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023135": "Regina Henry",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023136": "Ethelyn Hill",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023137": "Vanessa Hill",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023138": "Shelia Hill-Phillips",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023139": "Charisse Hippolyte",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023140": "Nia Horne",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023141": "Annmarie Horne",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023142": "Alicia Hudson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023143": "LaDonna Hudson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023144": "Rychelle Hunt",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023145": "Johnnie Isaac",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023146": "Regina Isaac",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023147": "Keisha Jackson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023148": "Lydia Jackson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023149": "Yakeisha Jackson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023150": "Rita Jales",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023151": "Nicol James",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023152": "Taye James",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023153": "Nakeisha Jefferson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023154": "Karen Jenkins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023155": "Tanisha Jernigan",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023156": "Wendlyn Johnson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023157": "Latonya Johnson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023158": "Susan Johnson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023159": "Roslyn Johnson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023160": "Lorena Johnson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023161": "Michelle Johnson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023162": "Norma Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023163": "Renea Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023164": "Kimberly Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023165": "LaTonya Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023166": "Yolanda Joseph",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023167": "Pamela Kellogg",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023168": "Cynthia Kelly",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023169": "Tara Kelly",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023170": "Tahisha Kelly",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023171": "Carla Kelly",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023172": "Kimberly Kelly",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023173": "Audrena Kennedy",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023174": "Sonya Kerlegan",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023175": "Michelle King",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023176": "Connie King",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023177": "Gaynell King",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023178": "LeTijuana King",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023179": "Pamela Kirkland",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023180": "Ruth Knight",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023181": "Michelle Lacy",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023182": "Sonya Lane",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023183": "Ashley Lawrence",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023184": "Sandra LeBlanc",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023185": "Ethel Lebray",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023186": "Karen Lewis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023187": "Nicole Lewis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023188": "April Lewis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023189": "Karen Little",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023190": "Erica Lockett",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023191": "Sylvia Lockett",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023192": "Jackye Lomax",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023193": "Shirley Love",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023194": "Maria Lovelady",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023195": "Venus Loving",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023196": "Sandra Lovings",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023197": "Dawn Lowery",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023198": "Carol Lyerly",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023199": "Kelli Lyles",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023200": "Samantha Maciel",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023201": "Kimberly Mack",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023202": "Kendra Maley",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023203": "Cheryl Mangum",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023204": "Cheryl Mason",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023205": "LaShon McDonald",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023206": "Shuidra McGee",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023207": "Adrienne McIntosh",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023208": "Tamara McNeil",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023209": "Trustina Miles",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023210": "Allison Miller",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023211": "Ann Mills-Duke",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023212": "Anita Milton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023213": "Dianne Mitchell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023214": "LaTonya Mitchell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023215": "Pamela Monroe",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023216": "Sara Montoya",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023217": "Inez Mouton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023218": "Pamela Mumphrey",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023219": "Tameka Neely",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023220": "Renita Nelson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023221": "Kimberly Nelson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023222": "Charisse Nevils",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023223": "Dorothy Nichols",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023224": "Laressa Nixon",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023225": "Andrea Noble",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023226": "Vickey Norris",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023227": "Chonita Norris",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023228": "Kimberly Nunley",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023229": "Frances O'Bannon",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023230": "Suzette Oliver",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023231": "Mary Otalike",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023232": "Sandra Owens",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023233": "Patricia Pannell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023234": "LaDonna Parker",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023235": "Tornita Parker",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023236": "Nichole Parker",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023237": "Kimberly Parker",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023238": "Pamela Parker-Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023239": "Sandra Payne",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023240": "Deborah Peacock",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023241": "Kimberly Peavy",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023242": "Ramona Perkins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023243": "Donja Perry",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023244": "Rhaynette Pierce",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023245": "LaTonya Pledger",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023246": "Sherika Polk",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023247": "Carla Pollard",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023248": "Angela Pope",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023249": "Leslie Pope",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023250": "Jean Porter",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023251": "Kendra Powell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023252": "Angela Powell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023253": "Cheryl Preyer",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023254": "Angela Price",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023255": "Tracey Price",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023256": "Tara Pringle",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023257": "Angela Proctor",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023258": "Eleanor Ralls",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023259": "Deitra Randolph",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023260": "Ayesha Render",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023261": "Robyn Rhea",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023262": "Norma Rhodes",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023263": "Clarissa Riles",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023264": "Angela Rios",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023265": "Felicia Robinson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023266": "Sheree Robinson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023267": "Sharon Robinson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023268": "Vernessa Rodgers",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023269": "Kimberly Rodgers",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023270": "Glenda Roland",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023271": "Kimberly Ross",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023272": "LaWanda Royal",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023273": "Tasha Royall",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023274": "Lashanda Ruffin",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023275": "Kimberly Sanders",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023276": "Glenda Sanders",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023277": "LaVerne Sanders",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023278": "Lisa Sanford",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023279": "Jodi Scales",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023280": "Tameka Scott",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023281": "LaToya Scott",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023282": "LaToya Scott",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023283": "Dawn Sells",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023284": "Kimberly Sewell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023285": "Sandra Shannon",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023286": "Kimberly Shipp",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023287": "Sandra Singleton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023288": "Kimberly Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023289": "Ashley Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023290": "Margaret Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023291": "Gloria Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023292": "Pamela Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023293": "Jessica Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023294": "Rhonda Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023295": "Lorene Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023296": "Patrickhia Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023297": "Mia Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023298": "Sabrina Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023299": "Tanya Spencer",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023300": "Robertha Spiller",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023301": "Debbie Spikes",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023302": "Tamara Spriggs",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023303": "Hilda Spriggs",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023304": "Dorothy Stanley",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023305": "Alisha Steele",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023306": "Jasmine Steele",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023307": "Antoinette Stewart",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023308": "Sharon Stewart",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023309": "Tracey Stone",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023310": "Sonja Suggs",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023311": "Stephanie Taft",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023312": "Jacqueline Taylor",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023313": "Linda Taylor",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023314": "Tonya Taylor",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023315": "Michelle Thomas",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023316": "Kendra Thomas",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023317": "Tameka Thomas",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023318": "Meredith Thomas",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023319": "Marlene Thomas",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023320": "Kimberly Thompson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023321": "Crystal Thompson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023322": "Tricia Thompson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023323": "Melissa Thornton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023324": "Kimberly Thornton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023325": "Jacqueline Thornton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023326": "Sheila Thornton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023327": "Danielle Tillage",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023328": "Ladena Tillman",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023329": "Sharon Tillman",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023330": "Diana Todd",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023331": "Theresa Todd",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023332": "Kamilah Todd",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023333": "Shirley Todd",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023334": "Patricia Toliver",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023335": "Candace Toliver",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023336": "Sharon Toney",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023337": "Trena Travis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023338": "Deidra Turner",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023339": "Jamesha Turner",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023340": "Beverly Tyson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023341": "Regina Tyson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023342": "Vanessa Underwood",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023343": "Mia Vega",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023344": "Karen Verner",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023345": "Chandra Villanueva",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023346": "Darnella Walker",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023347": "Karen Walker",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023348": "Kimberly Walker",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023349": "LaTarsha Walker",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023350": "Yolanda Walker",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023351": "Latoya Walker",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023352": "Monica Walton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023353": "Brenda Ward",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023354": "Kimberly Ward",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023355": "Yolanda Warner",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023356": "Tenille Warren",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023357": "Claudette Washington",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023358": "Andrea Washington",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023359": "Danielle Watson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023360": "Kristie Way",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023361": "Tara Wayne",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023362": "Lisa Weeks",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023363": "Chandra Weir",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023364": "Nadine Werner",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023365": "Stephanie White",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023366": "Cynthia White",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023367": "Natasha White",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023368": "Melanie Whitfield",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023369": "Tasha Wilkins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023370": "Sharon Walker",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023371": "Patricia Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023372": "TaKeshia Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023373": "Angela Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023374": "Nikki Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023375": "Keesha Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023376": "LaShondra Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023377": "Jasmine Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023378": "Carol Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023379": "LaDonna Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023380": "Marcella Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023381": "Michelle Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023382": "Donna Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023383": "Lionel Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023384": "Yolanda Willis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023385": "La Toya Willis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023386": "Alicia Wilson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023387": "Ann Wilson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023388": "Jessie Wilson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023389": "Ruthena Wilson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023390": "Sandra Wilson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023391": "Cheryl Woodard",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023392": "Lashanda Woods",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023393": "Alicia Wright",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023394": "Sharon Wright",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023395": "Deirdre Young",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023396": "Nicole Young",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023397": "Doris Young",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023398": "Monica Young",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023399": "Camille Darjay Barnett",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023400": "CaSandra Barry",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023401": "Elizabeth Bernard",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023402": "Monique Brown",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023403": "Michele Brown",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023404": "Shareese Bush",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023405": "Shanta Butler",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023406": "Ashanta Dunbar",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023407": "Evon Flowers",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023408": "Maria Espinoza",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023409": "Lori Jackson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023410": "Julia Johnson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023411": "LaTrisha Lewis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023412": "Erica Mallory",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023413": "Nikia McCarty",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023414": "Shannon McCarty",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023415": "Dionette McIntosh",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023416": "Stacey Noble",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023417": "Demetria Perry",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023418": "Tracy Pugh",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023419": "Donna Ridgeway",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023420": "Ellonda Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023421": "RuKeya Stephenson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023422": "tanisha Turner",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023423": "Kathleen Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023424": "Kimberly Wright",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023425": "Stacey Gceasar",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023426": "Anissa Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023427": "Alexandria Lawson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023428": "Sharion Robinson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023429": "Angela Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023430": "Yolanda Brooks",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023431": "Sharnetta Casey",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023432": "LaToya Francis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023433": "Sheryal Herbert",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023434": "Latina John-Ballard",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023435": "Sandra Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023436": "Audrey Jordan",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023437": "Jennifer Knight",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023438": "Beverly Lawrence",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023439": "LaShondra Love",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023440": "Mona Malone",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023441": "Faith Pennington",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023442": "Tonya Phillips",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023443": "Jamie Ragland",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023444": "Andrea Rhoden",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023445": "Erica Robinson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023446": "Tammy Scott",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023447": "Aurelia Stewart",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023448": "Sesley Stroud",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023449": "Detra Tayborn",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023450": "Sharon Wilkins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023451": "Myra Sheffield",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023452": "Takesa Cobb",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023453": "Cherita Marshall",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023454": "Erica Croutch",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023455": "Danielle Edwards",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023456": "Talia Epps",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023457": "Angela Robinson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023458": "Laquita Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023459": "Kimberly Riley",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023460": "Beatrice Bell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023461": "Ronda Bridges",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023462": "Keisha Brydia",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023463": "Katherine Burnett",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023464": "Rachel Cunningham",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023465": "Renita Griffin",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023466": "Valissa Harris",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023467": "Francine Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023468": "Keshia Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023469": "Miesha Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023470": "Venita Kelly",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023471": "Jessica Kirkland",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023472": "Ja'Shon Lockett",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023473": "Pamela Moore",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023474": "Laura Propps",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023475": "Mendy Radford",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023476": "Rebekah Ragland",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023477": "Angela Robinson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023478": "Leslie Robinson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023479": "LeTrenda Saunders",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023480": "Shirley Sloan",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023481": "Denise Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023482": "Lakesha Toldson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023483": "Angela Tyler",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023484": "Monique Tyler",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023485": "Niesha Washington",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023486": "Nekita Willis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023487": "Kandace Wylie",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023488": "Whitni Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023489": "Anastasia Bell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023490": "Whitney Bronson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023491": "Rashonda Brown",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023492": "Monique Cain",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023493": "Rhonda Coates",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023494": "Tameka Dickson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023495": "Andrea Edwards",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023496": "Shonda Grimes",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023497": "Yasmin Howard",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023498": "Tara Johnson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023499": "Julia Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023500": "Carhoon Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023501": "F. Alexis Lewis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023502": "Michelle mansfield",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023503": "Brandy McClendon",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023504": "Buffie Moore",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023505": "Kia Moorehead",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023506": "DeAnna Nelson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023507": "Sunn227 D. Norah",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023508": "Contenta Price",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023509": "Sereta Richie",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023510": "Lesia Thomas",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023511": "Chantal Thompson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023512": "Shenita Turner",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023513": "Angela Tubbs",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023514": "Yolanda White",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023515": "Takira Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023516": "Brittany Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023517": "Andrea Bell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023518": "Yadira Crutchfield",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023519": "Amber Wright",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023520": "Monique Brown",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023521": "Michelle Thompkins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023522": "Medronda Wilson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023523": "Angela Marshall",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023524": "Candace Davis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023525": "Michelle Young",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023526": "Camielle Sanders",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023527": "Shanell Carter",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023528": "Jo'Elle Cormier",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023529": "Jamanica Duckett",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023530": "Michelle Dyess",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023531": "Angela Fultz",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023532": "Gretchen Hill",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023533": "Michelle Lewis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023534": "Nicole Lockett",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023535": "Kimberly Maxwell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023536": "Takeesha McGowan",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023537": "Kimberly Payne",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023538": "Latasha Robinson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023539": "LaToya Walters",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023540": "Camrie Washington",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023541": "Natalie Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023542": "Sharana Wooten",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023543": "Yolanda d. Barnes",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023544": "Joslyn Barnett",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023545": "Jeniece Bell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023546": "Cheneta Brown",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023547": "Karla Chevis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023548": "Ava Cochran",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023549": "Ebonie Crandle-Pruitte",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023550": "Veronica Daniels",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023551": "Kathleen Griffin",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023552": "Tamara Houser",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023553": "LaToya Jefferson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023554": "Katrina Jenkins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023555": "Raya Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023556": "Dewanda Lewis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023557": "Kesha Matthews",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023558": "Katina Purdy",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023559": "Deneise Sam",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023560": "Meshea Simmons",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023561": "Deidra Taylor",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023562": "Kimberly Thomas",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023563": "Balance Thompkins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023564": "Jocelyne Tolbert",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023565": "Zena Wells",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023566": "Ashonda Willey",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023567": "Shermene Willis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023568": "Tweedy Wilson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023569": "Staci Yates",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023570": "Carlissa Young",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023571": "Karen Alade",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023572": "Tramelle Blanchard",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023573": "Janene Boyd",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023574": "Kelli Comer",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023575": "Janelle David",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023576": "Valencia Drayton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023577": "Trinetha Esprit",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023578": "Alexia Gray",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023579": "Danielle Hilson-Brooks",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023580": "Toya Hogan",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023581": "Elizabeth Kemp",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023582": "Jillian Martin",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023583": "Thais Massie",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023584": "Fay McGehee",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023585": "Crystal McMillian",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023586": "LaTasha Malone",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023587": "LaTosha Nettles",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023588": "Tamara Proctor",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023589": "Keena Rector",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023590": "Tonya Rogers",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023591": "Contonia Sayers",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023592": "LaToya White",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023593": "Raven Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023594": "Johnita Willis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023595": "Adrienne Wilson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023596": "Renee Yawson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023597": "Jameka Johnson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023598": "Alexandra Brown",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023599": "Vanessa Taylor",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023600": "Thomasina Gilyard",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023601": "Phesha Gahagan",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023602": "Melissa Steward",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023603": "Delice Hensley",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023604": "Alesia Jefferson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023605": "Karina Light",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023606": "Sabrina Simington",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023607": "Ayana Signater",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023608": "Glenda Brooks",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023609": "Tara Epstein",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023610": "Robilyn Granville",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023611": "Gwemeth Hall",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023612": "Tiffany Henderson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023613": "Angela Kelley",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023614": "Kyesha Murphy",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023615": "Carylanne Nelson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023616": "Margaret Vazquez",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023617": "Jennifer Simmons",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023618": "Julia Blaine",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023619": "Kimberly Carter",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023620": "Katrina Dunning",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023621": "Tammy Felder",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023622": "Carole Goodwyn",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023623": "Wanda Jenkins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023624": "Sonya Mathis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023625": "Tara Rodgers",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023626": "Shaneka Rulton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023627": "Denise Thomas",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023628": "Abigail Walker",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023629": "Pamela Alexander",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023630": "Avis Beall",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023631": "Rhonda Brown",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023632": "Daphne Fish",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023633": "Michelle Henderson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023634": "Lametria Horton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023635": "Cathy Humphries",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023636": "Rebecca Johnson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023637": "Melissa Lewis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023638": "Kimberly Mays",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023639": "Constance Northern",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023640": "Tamara Parks",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023641": "Sandra Reed",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023642": "Laketa Spencer",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023643": "Natasha Thompson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023644": "Rosalind Scott",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023645": "Kimberly Johnson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023646": "Regina Alexander",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023647": "Rachelle Cheeks",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023648": "Daphne Cobbs",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023649": "Angela Davis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023650": "Andretta Dever",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023651": "Trena Fennell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023652": "Carolyn Golding",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023653": "Dawn Henderson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023654": "Renee Hill",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023655": "Raquel Hollins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023656": "Angela Johnson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023657": "Debra Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023658": "Carolyn Lewis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023659": "Carolyn McMillian",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023660": "Tameka Miller",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023661": "Julia Morris",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023662": "LaShonda Ross",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023663": "Phyllis Siebert",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023664": "Portia Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023665": "Creanetta Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023666": "Patrice Thomas",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023667": "Regina Thomas",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023668": "Patricia Tyler",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023669": "Angela Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023670": "Synora Davis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023671": "Acacia Everett",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023672": "Gaugette Jackson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023673": "Roneka Lewis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023674": "Toni Lister",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023675": "Kathleen Lockett",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023676": "Sonja Drayton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023677": "Eleanor Riles",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023678": "Sylvia Taylor",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023679": "Nicole Goss-Thomas",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023680": "LiKesha Billups",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023681": "Kandace Woodard",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023682": "Erica Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023683": "Cecilia Jackson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023684": "Kimberly Venson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023685": "Carla Jackson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023686": "Lori Snow",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023687": "Tashima Moore",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023688": "Patricia Pratt",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023689": "Yvonne Michels",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023690": "Sheri Kinlaw",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023691": "Franchelle Porter",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023692": "Lakisha Page",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023693": "Adrienne Mouton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023694": "Sherice Elder",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023695": "Dellaray Harris",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023696": "Adriane James-Payton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023697": "Faisal King",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023698": "Kyana Grier",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023699": "Kimberly White",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023700": "Lisa White",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023701": "Lizzie Wallace",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023702": "Kimberly Brooks",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023703": "Katrina Taylor",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023704": "Cheree Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023705": "Ebony Granger",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023706": "Erica Mitcham",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023707": "Lisa Harrison",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023708": "Kimberly Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023709": "April Morgan",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023710": "Sylvia Goffney",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023711": "Carla Thomas",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023712": "Stephanie Chester",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023713": "LaTrienne Bonner",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023714": "Danette Mitchell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023715": "Varnessa Rodgers",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023716": "Christina Ramirez",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023717": "Tamara Loyd",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023718": "April Banks",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023719": "Whitney Culbertson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023720": "Lauren Sam",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023721": "Esperanza Ponzo",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023722": "Kita Edigin",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023723": "Latoya Miller",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023724": "Kimberly Ward",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023725": "Amanda Adams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023726": "Erica Alexander",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023727": "Chinell Anderson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023728": "Shecole Anthony",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023729": "Erica Bobo",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023730": "Cynthia Brown",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023731": "Brittney Burch",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023732": "Shaniece Darty",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023733": "Latoya Dismuke",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023734": "Candace Edwards",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023735": "Camille Foster",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023736": "Kimberly Gilford",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023737": "Olushola Glover",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023738": "Kendra Harvey",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023739": "RaShanda Henderson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023740": "Candace Hunter",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023741": "Lashay Jackson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023742": "Rasheta Kent",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023743": "Whitney LeDay",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023744": "Belinda Lewis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023745": "Ashley Montgomery",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023746": "Tara Moore",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023747": "Latoya Murray",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023748": "Kanetria Noble",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023749": "Anitra Pears",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023750": "Ebony Randall",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023751": "Jennifer Rowe ",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023752": "Laketa Scott",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023753": "Patrice Shaw",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023754": "Sandy Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023755": "Amber Stewart",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023756": "A'Leeya Tyler",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023757": "Chaunice Valentine",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023758": "Chantel Vincent",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023759": "Jennifer Wallace",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023760": "Shakina Webb",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023761": "Angel Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023762": "Moriah Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023763": "Latasha Young",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023764": "Payne Hall",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023765": "Sydney Dorie",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023766": "Kyndal Farris",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023767": "Anissa Hare",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023768": "Monique Kelley",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023769": "Dominique McNeal",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023770": "Enjoli Merritt",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023771": "Alicia Bendy",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023772": "Naomi Gebru",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023773": "Dorris Brown",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023774": "Zynovia Johnson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023775": "Monique Padgett",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023776": "Carshena Cassel",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023777": "LaKeisha Glenn",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023778": "Andria Guidry",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023779": "Chelsea Whiting",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023780": "Tamara Littlejohn ",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023781": "Tanisha Hill",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023782": "LaShandra Knighten",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023783": "Monique Pouncy",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023784": "Tabetha Sutton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023785": "Tamica Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023786": "Semeka Clemmons",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023787": "Krystal Marzett",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023788": "Charita Freeney",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023789": "Amber Parks",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023790": "CaTcher Hollins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023791": "Alana Lewis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023792": "Sharhonda Powell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023793": "Ashley Robbins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023794": "Kyra Washington",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023795": "Myesha Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023796": "Theda Yancey",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023797": "Michelle Crump",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023798": "Corinia Edwards",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023799": "Calinda Richardson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023800": "Janice Johnson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023801": "Sharla Price",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023802": "Renita Cox",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023803": "Tylesha Boston",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023804": "Taryn Harris",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023805": "Sharon Booker",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023806": "Rashonda Bell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023807": "Jineen O'Neal",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023808": "Jasmine Penrice",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023809": "Charlotte Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023810": "Andrea Touchet",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023811": "Michele Wise",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023812": "Chantell Bell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023813": "Kimberly Crosby",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023814": "Jacinta McMillan",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023815": "Latoya McCoy",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023816": "Sakeena Ellis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023817": "Erica Molett",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023818": "Sandi Curtis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023819": "Lilli Warren",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023820": "Tametria Ball",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023821": "Kionne Sanders",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023822": "Zain Ashraf",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023823": "Koriquita Beard",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023824": "Shanicia Foreman",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023825": "Whitney Gipson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023826": "Andria Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023827": "Amanda Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023828": "Rosalind Brown",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023829": "Crystal Ware",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023830": "Lakisha Jackson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023831": "Tashae Bates",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023832": "Julie Anderson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023833": "Crystal Barnes",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023834": "Marylan Cunningham",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023835": "Sylvia Edison",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023836": "Karen Etheridge",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023837": "Tiffany Griffin",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023838": "Kierston Haynes",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023839": "April Jackson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023840": "Louis Kwarteng",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023841": "Darian Lucien",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023842": "Erica Madden",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023843": "Carla Martin",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023844": "Kyra Mc-Henry",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023845": "Ashley Nugent",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023846": "Julia Ortiz",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023847": "Niesha Rhodes",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023848": "Kristy Russell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023849": "Abion Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023850": "Veronica Spurlock",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023851": "Shuri Starks",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023852": "Challace Tibbs",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023853": "LaCabra Washington",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023854": "Jenny Wilson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023855": "Lori Alexander",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023856": "Lillian Coursey",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023857": "Samantha Sugg",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023858": "Kathy Bell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023859": "Keshia Bowie",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023860": "Tyshawn Farr",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023861": "Wanda Hawkins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023862": "Gloria Jeffery",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023863": "Kimberly Johnson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023864": "Joan Love",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023865": "Charmaine Morris",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023866": "Yolanda Shoales",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023867": "Yashica Taylor",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023868": "Frances Wilson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023869": "Scharone Dixon",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023870": "Shanelle Burns",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023871": "Kiera Collins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023872": "Courtney Harvin",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023873": "Jamila Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023874": "Kendall Rachal",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023875": "Tonya Temple",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023876": "Alicia Thomas",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023877": "Lauren Turner",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023878": "Amy Wilkerson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023879": "Erica Williamson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023880": "Lakeshia Allen",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023881": "Deana Burton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023882": "Stacey Johnson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023883": "LaTanda Maxey",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023884": "Tracy Miller",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023885": "Rita Monroe",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023886": "Centhra Moore",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023887": "Ayana Sam",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023888": "Melanie Yarbrough",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023889": "Jessica Berry",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023890": "Orlesia Davis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023891": "Latoya Flanagan",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023892": "LaShonda Flowers",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023893": "Robyn Garcia",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023894": "Julie Johnson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023895": "Janice Kay",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023896": "Tiya McKnight",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023897": "Lanita Randle",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023898": "Ashley Redmond",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023899": "Adrienne Rudd",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023900": "Kimberly Simpson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023901": "Dawn Spencer",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023902": "Sheniqua Taylor",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023903": "Maya Walker",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023904": "Eukner Ben",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023905": "Ashley Johnson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023906": "Davida Lyons",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023907": "Kara Montgomery",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023908": "Lisa Murphy",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023909": "Brandy Newberry",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023910": "Linda Strange",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023911": "Shamyra Thompson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023912": "Yatisha Walker",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023913": "Carrie Wells",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023914": "Kim Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023915": "Gwendolyn Chappell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023916": "Raquel Ford",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023917": "Yolanda Glee",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023918": "Mylinda Hall",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023919": "Ayana Harris",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023920": "Nekana Johnson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023921": "Monique LeFlore",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023922": "Nicole McFarland",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023923": "Gail Michel",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023924": "Monique Ross",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023925": "Jadell Sanders-Alford",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023926": "Natasha Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023927": "Erica Buntyn",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023928": "Tawana Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023929": "Kendra Lewis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023930": "Pamela Thomas",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023931": "Patricia Spikes",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023932": "April Black",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023933": "Michelle Elmore",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023934": "Tammie Spraggins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023935": "Tamaira Trevino",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023936": "Kia Moore",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023937": "Ashley Cook",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023938": "LaMonica Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023939": "Domonique Love",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023940": "Johnnetta Reed",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023941": "Sharon Jimerson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023942": "Jeremiah Jenkins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023943": "Makisha Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023944": "Melin Taylor",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023945": "Keisha Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023946": "Tamiya Perry",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023947": "Austrailia Hancock",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023948": "Ebony Hinton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023949": "Ashley Wallace",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023950": "Nikisha Lawrence",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023951": "Stephanie Anderson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023952": "Nikala Littleton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023953": "DaJuana Bell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023954": "Stephanie Farabee",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023955": "Benae Jenkins",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023956": "Amber Dawson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023957": "Jordan-Monroe Payne ",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023958": "Kyra Golar",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023959": "Shauna D Brooks",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023960": "Shaniece Hurndon",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023961": "Sharita Butler",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023962": "Deborah Carter",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023963": "Gwendolyn Gaines",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023964": "Tonya Jackson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023965": "Adronica McGaffey",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023966": "Nneka Smith",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023967": "Frances Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023968": "Kenya Winter",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023969": "Delisa Allen",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023970": "Maronda Brown",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023971": "Anquinnette Harper",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023972": "Beeda Holmes",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023973": "Kimberly Moody",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023974": "Shaundra Phillips",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023975": "Danielle Scott",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023976": "Suesatta Thomas",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023977": "Bertha Jordan",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023978": "Tifini Sam",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023979": "LaShanda Atchison",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023980": "Tecori Dixon",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023981": "Tiffany Jackson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023982": "Duana Mouton",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023983": "Thomasina Gilyard",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023984": "Preya Benjamin",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023985": "Laqullia Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"2023986": "Shekeia Young",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22022211": "Chrystal Berlin-Hall",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22026301": "Maya Jackson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22029255": "Theresa King",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22029973": "RoShanna Moore-Divine",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22030102": "Essie Radford",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22030146": "Charlotteostreis Williams",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22030207": "LaToya Ball",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22030234": "Mariah Brown",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22030350": "Demetria Cross",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22030401": "Christina Davis",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22030649": "Louvenia Evans",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22030682": "Deirdre Ford",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22030729": "Emily Gray",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22030773": "Monique Guillory",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22030810": "Allison Haberman",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22030874": "Bianca Hicks",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22030909": "Arcelia Jackson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22030943": "Victoria Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22031223": "Kayla Martin",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22031278": "LaShonda Means",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22031310": "Ashley Mitchell",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22031361": "Keia Rangel",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22031412": "Ariel Ray",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22031439": "August Riles",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22031463": "DonTiana Sam",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22031516": "Wendy Taylor",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22031576": "Charell Todd",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22031605": "Meagan Tucker",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22031640": "Melissa Vensel",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22031692": "Nicole Washington",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22031808": "Elysia Benford",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22031949": "Kimber-lee Buckley",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22032024": "Djeneba Cook",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22032109": "Natasha Crosby",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22032149": "Tammy Dixon",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22032214": "April Grice",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22032272": "Jewell Henry",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22032322": "Shelita Jackson",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22032386": "Ashley Jones",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22032453": "Alfreda Knight",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22032509": "Courtney McNeal",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22032560": "Mylena Mensah",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22032608": "Tareda Owens",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22032641": "Da'Pre Phillips",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22032685": "Sakeshia Randle-Harrison",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"22032730": "Alona Streater"</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- State ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const attendance = new Map(); // key: memberId, value: { name, firstScanIso, scans }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let duplicateCount = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let html5QrCode = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let lastScanText = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let lastScanTime = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function formatTime(isoString) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const d = new Date(isoString);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (Number.isNaN(d.getTime())) return isoString;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function updateMetrics() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('metricTotal').textContent = [...attendance.values()].reduce((sum, e) =&gt; sum + e.scans, 0);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('metricUnique').textContent = attendance.size;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('metricDuplicates').textContent = duplicateCount;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function clearEmptyState() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const existing = document.querySelector('.empty-state-row');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (existing) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>existing.remove();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function addOrUpdateAttendanceRow(memberId, entry, isNew) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>clearEmptyState();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tbody = document.getElementById('attendanceBody');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let row = tbody.querySelector(`tr[data-id="${memberId}"]`);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!row) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>row = document.createElement('tr');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>row.dataset.id = memberId;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>row.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="idx"&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="mid"&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="name"&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="first"&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="scans"&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tbody.appendChild(row);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>row.querySelector('.mid').textContent = memberId;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>row.querySelector('.name').textContent = entry.name;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>row.querySelector('.first').textContent = formatTime(entry.firstScanIso);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>row.querySelector('.scans').textContent = entry.scans.toString();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Re-index</p>
+<p class="p1"><span class="Apple-converted-space">      </span>[...tbody.querySelectorAll('tr')].forEach((tr, idx) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!tr.classList.contains('empty-state-row')) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const cell = tr.querySelector('.idx');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (cell) cell.textContent = (idx + 1).toString();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Highlight the latest row</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tbody.querySelectorAll('tr').forEach(tr =&gt; tr.classList.remove('highlight'));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>row.classList.add('highlight');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function setCurrentStatus(memberId, memberName, kind, message) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const nameEl = document.getElementById('currentName');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const idEl = document.getElementById('currentId');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const msgEl = document.getElementById('currentMessage');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tsEl = document.getElementById('currentTimestamp');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>nameEl.textContent = memberName || 'Unknown code';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>idEl.textContent = memberId ? `ID: ${memberId}` : '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>msgEl.textContent = message || '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>msgEl.className = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (kind) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>msgEl.classList.add(kind);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tsEl.textContent = now.toLocaleString();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>updateMetrics();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function handleScan(rawText) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const code = (rawText || '').trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!code) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const nowIso = new Date().toISOString();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const memberName = MEMBERS[code];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!memberName) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setCurrentStatus(code, null, 'unknown', 'Code not found in member list.');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const existing = attendance.get(code);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!existing) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const entry = { name: memberName, firstScanIso: nowIso, scans: 1 };</p>
+<p class="p1"><span class="Apple-converted-space">        </span>attendance.set(code, entry);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>addOrUpdateAttendanceRow(code, entry, true);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setCurrentStatus(code, memberName, 'new', 'Checked in.');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>existing.scans += 1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>duplicateCount += 1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>addOrUpdateAttendanceRow(code, existing, false);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setCurrentStatus(</p>
+<p class="p1"><span class="Apple-converted-space">          </span>code,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>memberName,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'duplicate',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`Already checked in earlier. Scan #${existing.scans}.`</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function onScanSuccess(decodedText, decodedResult) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const now = Date.now();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const trimmed = (decodedText || '').trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Debounce repeated frames of the same code</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (trimmed === lastScanText &amp;&amp; now - lastScanTime &lt; 2000) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lastScanText = trimmed;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lastScanTime = now;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>handleScan(trimmed);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function onScanError(err) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Normal to get errors while scanning; ignore.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function setScannerStatus(isLive) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const el = document.getElementById('scanStatus');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>el.classList.toggle('status-indicator--live', isLive);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>el.classList.toggle('status-indicator--idle', !isLive);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>el.querySelector('.label').textContent = isLive ? 'Scanner live' : 'Scanner idle';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function startScanner() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (html5QrCode) return; // already running</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const qrRegionId = 'scanner';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>html5QrCode = new Html5Qrcode(qrRegionId);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await html5QrCode.start(</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ facingMode: 'environment' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{</p>
+<p class="p1"><span class="Apple-converted-space">            </span>fps: 10,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>qrbox: function(viewportWidth, viewportHeight) {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>const minEdge = Math.min(viewportWidth, viewportHeight);</p>
+<p class="p1"><span class="Apple-converted-space">              </span>const boxSize = Math.max(220, Math.min(320, minEdge - 40));</p>
+<p class="p1"><span class="Apple-converted-space">              </span>return { width: boxSize, height: boxSize };</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>},</p>
+<p class="p1"><span class="Apple-converted-space">          </span>onScanSuccess,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>onScanError</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('startButton').disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('stopButton').disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setScannerStatus(true);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.error('Error starting scanner', e);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert('Unable to start camera. Make sure you allow camera access and are using HTTPS.');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>html5QrCode = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setScannerStatus(false);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function stopScanner() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!html5QrCode) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await html5QrCode.stop();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await html5QrCode.clear();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.warn('Error stopping scanner', e);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>html5QrCode = null;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('startButton').disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('stopButton').disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>setScannerStatus(false);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function toggleManualInput() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const area = document.getElementById('manualInputArea');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>area.classList.toggle('show');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (area.classList.contains('show')) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('manualCode').focus();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function applySearchFilter() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const query = document.getElementById('searchBox').value.trim().toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tbody = document.getElementById('attendanceBody');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const rows = [...tbody.querySelectorAll('tr')].filter(r =&gt; !r.classList.contains('empty-state-row'));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rows.forEach(row =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const id = row.querySelector('.mid')?.textContent.toLowerCase() || '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const name = row.querySelector('.name')?.textContent.toLowerCase() || '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const match = !query || id.includes(query) || name.includes(query);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>row.style.display = match ? '' : 'none';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function downloadCsv() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!attendance.size) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert('No attendance data to download yet.');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const header = ['member_id','name','first_scan_iso','scan_count'];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const rows = [header.join(',')];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>attendance.forEach((entry, memberId) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const values = [</p>
+<p class="p1"><span class="Apple-converted-space">          </span>memberId,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'"' + (entry.name || '').replace(/"/g, '""') + '"',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>entry.firstScanIso,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>String(entry.scans)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>rows.push(values.join(','));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const url = URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const a = document.createElement('a');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.href = url;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.download = 'attendance.csv';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.body.appendChild(a);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.click();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.body.removeChild(a);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>URL.revokeObjectURL(url);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('startButton').addEventListener('click', startScanner);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('stopButton').addEventListener('click', stopScanner);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('manualInputToggle').addEventListener('click', toggleManualInput);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('manualSubmit').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const input = document.getElementById('manualCode');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const val = input.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (val) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>handleScan(val);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>input.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>input.focus();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('manualCode').addEventListener('keydown', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (e.key === 'Enter') {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>document.getElementById('manualSubmit').click();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('searchBox').addEventListener('input', applySearchFilter);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('downloadCsv').addEventListener('click', downloadCsv);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
